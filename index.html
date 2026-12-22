@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://nbnandreu-svg.github.io; img-src 'self' data: https://nbnandreu-svg.github.io; font-src 'self' https://nbnandreu-svg.github.io; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>SEO-редактор · Агропромцифра</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="editor.css">
+<script type="module" src="editor.js"></script>
+</head>
+<body>
+<header class="bar">
+ <div class="brand"><img src="mark.svg" width="31" height="27" alt=""><b>Агропромцифра</b><i></i><span>SEO-редактор</span></div>
+ <div class="actions">
+  <button class="status" id="status" data-icon="check">Только в браузере</button>
+  <button id="openInfo" data-icon="help" class="icon" aria-label="Как работать в редакторе" title="Как работать в редакторе"></button>
+  <button id="load" data-icon="upload">Загрузить<span class="wide"> правки</span></button>
+  <button id="export" data-icon="download" class="primary">Скачать<span class="wide"> правки</span> <b id="count" hidden></b></button>
+ </div>
+</header>
+<div id="warn" role="alert" hidden></div>
+<div class="layout">
+ <aside id="rail">
+  <div class="rail-head">
+   <div class="between"><h2>Страницы <small id="total"></small></h2><button class="icon mobile" id="hide" data-icon="close" aria-label="Закрыть список"></button></div>
+   <div class="search"><span data-icon="search"></span><input id="query" type="search" aria-label="Поиск по названию или адресу" placeholder="Название или адрес"></div>
+   <div class="filters"><select id="group" aria-label="Тип страницы"><option value="">Все страницы</option><option value="site">Разделы сайта</option><option value="news">Все новости</option><option value="cms">Новости из редактора</option><option value="archive">Архив новостей</option></select>
+   <button id="changed" aria-pressed="false" title="Только страницы с правками">С правками</button></div>
+  </div>
+  <div id="list"></div>
+  <div class="rail-foot"><button id="allChanges" data-icon="changes">Обзор правок</button><button class="icon" id="clean" title="Очистить черновик" aria-label="Очистить черновик" data-icon="trash"></button></div>
+ </aside>
+ <div id="scrim"></div>
+ <main id="stage">
+  <button id="show" data-icon="menu" class="mobile">Страницы</button>
+  <div id="startup" role="status">Загружаем страницы</div>
+  <div id="workspace" hidden>
+   <div class="intro">
+    <div><div class="eyebrow" id="section"></div><h1 id="name"></h1><a id="url" target="_blank" rel="noopener noreferrer"></a></div>
+    <button id="resetPage" data-icon="reset" title="Вернуть исходные значения на этой странице">Сбросить<span class="wide"> страницу</span></button>
+   </div>
+   <div class="cols">
+    <section class="work">
+     <div id="tabs" aria-label="Разделы редактора"></div>
+     <div id="fields"></div>
+    </section>
+    <aside class="preview">
+     <div class="between"><h2>В поиске</h2><div class="switch"><button data-icon="desktop" class="icon" id="wideView" aria-label="На компьютере" title="На компьютере" aria-pressed="true"></button><button data-icon="phone" class="icon" id="narrowView" aria-label="На телефоне" title="На телефоне" aria-pressed="false"></button></div></div>
+     <div id="result"><div class="domain"><img src="mark.svg" alt="" width="24"><div><b>Агропромцифра</b><div id="path"></div></div></div><div id="sTitle"></div><div id="sDesc"></div></div>
+     <p class="hint">Пример выдачи. Поисковик может выбрать другой текст.</p>
+     <div id="viewslot">
+      <div id="view">
+       <div class="between"><h2>На странице</h2><button id="enlarge" data-icon="expand">Развернуть</button></div>
+       <div id="screen"><div id="unavailable" hidden>Не удалось загрузить макет. <button id="retry">Повторить</button></div></div>
+       <p class="hint">Макет без анимации. Подсветка показывает правки текста.</p>
+      </div>
+     </div>
+    </aside>
+   </div>
+  </div>
+ </main>
+</div>
+<dialog id="modal"><div class="between"><h2 id="modalTitle"></h2><button class="icon" id="close" data-icon="close" aria-label="Закрыть"></button></div><div id="content"></div><div id="buttons"></div></dialog>
+<input type="file" id="file" accept=".zip,.json" hidden>
+<div id="toast" hidden role="status"></div>
+<noscript>Для редактора нужен JavaScript.</noscript>
+</body></html>
